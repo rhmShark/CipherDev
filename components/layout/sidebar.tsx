@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MessageSquare, Cpu, Shield, Settings, Menu, X } from 'lucide-react';
+import { MessageSquare, Cpu, Shield, Settings, Menu, X, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ const navItems = [
   { href: '/chat', label: 'Chat', icon: MessageSquare },
   { href: '/models', label: 'Models', icon: Cpu },
   { href: '/audit', label: 'Privacy Audit', icon: Shield },
+  { href: '/solvely', label: 'Solvely', icon: Users, badge: 'NEW' },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -82,6 +83,11 @@ export function Sidebar() {
                 >
                   <Icon className="h-5 w-5" />
                   <span className="font-medium">{item.label}</span>
+                  {item.badge && (
+                    <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
